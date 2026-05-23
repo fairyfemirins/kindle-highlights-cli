@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kindle-highlights-cli"
+version = "0.1.0"
+description = "Convert Kindle My Clippings.txt to Markdown, Anki, or Obsidian"
+authors = [
+    { name = "Femirins", email = "femirins@localhost" },
+]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "click>=8.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.scripts]
+kindle-highlights = "kindle_highlights_cli.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kindle_highlights_cli"]
